@@ -1,0 +1,35 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: medgroup-sqlserver
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "MedGroup@123"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - api-dotnet
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medgroup-api-dotnet
+    ports:
+      - "3001:8080"
+    environment:
+      PORT: 8080
+      DATABASE_URL: "Server=sqlserver;Database=medgroup;User Id=sa;Password=MedGroup@123;TrustServerCertificate=True"
+    depends_on:
+      - sqlserver
+    networks:
+      - api-dotnet
+
+volumes:
+  sqlserver_data:
+
+networks:
+  api-dotnet:
+    driver: bridge

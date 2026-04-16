@@ -1,0 +1,50 @@
+@api_dotnet_HostAddress = http://localhost:5189
+@contactId = {{createContact.response.body.$.id}}
+
+# @name createContact
+POST {{api_dotnet_HostAddress}}/api/contacts/
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "birthdate": "2000-01-01T00:00:00.000Z",
+  "gender": 1
+}
+
+###
+
+GET {{api_dotnet_HostAddress}}/api/contacts
+Accept: application/json
+
+###
+
+GET {{api_dotnet_HostAddress}}/api/contacts/{{contactId}}
+Accept: application/json
+
+###
+
+PATCH {{api_dotnet_HostAddress}}/api/contacts/{{contactId}}
+Content-Type: application/json
+
+{
+  "name": "John Updated",
+  "birthdate": "2001-05-10T00:00:00.000Z",
+  "gender": 2,
+  "active": true
+}
+
+###
+
+PUT {{api_dotnet_HostAddress}}/api/contacts/{{contactId}}/status
+Content-Type: application/json
+
+{
+  "active": false
+}
+
+###
+
+DELETE {{api_dotnet_HostAddress}}/api/contacts/{{contactId}}
+Accept: application/json
+
+###
